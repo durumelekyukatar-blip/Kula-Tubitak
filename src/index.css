@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Varsayılan Tema: Açık (Rapor / Yüksek Kontrast Teknik GIS) */
+:root,
+html[data-theme="light"] {
+  --bg-canvas: #e6eaef;
+  --bg-surface: #ffffff;
+  --panel-bg: #ffffff;
+  --bg-surface-alt: #e8eef5;
+  --bg-input: #ffffff;
+  --bg-subtle: #f4f6f9;
+
+  --border-hairline: #b8c2ce;
+  --border-strong: #7b8a9b;
+  --border-axis: #2c3846;
+
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+
+  --accent-astro: #163e63;
+  --accent-astro-soft: rgba(22, 62, 99, 0.11);
+  --accent-horizon: #a33a1d;
+  --accent-horizon-soft: rgba(163, 58, 29, 0.14);
+  --accent-valid: #1b5e42;
+  --accent-valid-soft: rgba(27, 94, 66, 0.13);
+  --accent-loss: #962828;
+  --accent-loss-soft: rgba(150, 40, 40, 0.14);
+  --accent-light: #8c5e0f;
+  --accent-light-soft: rgba(140, 94, 15, 0.14);
+  --accent-moon: #475569;
+  --sun-dark-bar: #7e92a8;
+
+  /* SVG teknik çizim renkleri */
+  --svg-paper: #ffffff;
+  --svg-paper-twilight: #f0f4f8;
+  --svg-grid: #c9d2dc;
+  --svg-grid-major: #9aa7b8;
+  --svg-constellation: #8294a8;
+  --svg-star-default: #0f172a;
+  --svg-star-halo: #ffffff;
+  --svg-label: #0f172a;
+  --svg-label-muted: #334155;
+  --svg-moon-band: rgba(71, 85, 105, 0.10);
+  --svg-dark-band: rgba(27, 94, 66, 0.06);
+}
+
+/* Koyu Tema: Mat Teknik Grafit */
+html[data-theme="dark"] {
+  --bg-canvas: #0f1114;
+  --bg-surface: #181b20;
+  --panel-bg: #181b20;
+  --bg-surface-alt: #242932;
+  --bg-input: #14171b;
+  --bg-subtle: #1d2128;
+
+  --border-hairline: #343b46;
+  --border-strong: #545f6f;
+  --border-axis: #9aa5b1;
+
+  --text-primary: #eef1f5;
+  --text-secondary: #cbd2d9;
+  --text-muted: #9aa5b1;
+
+  --accent-astro: #6fa3cf;
+  --accent-astro-soft: rgba(111, 163, 207, 0.16);
+  --accent-horizon: #d47154;
+  --accent-horizon-soft: rgba(212, 113, 84, 0.20);
+  --accent-valid: #5fae8b;
+  --accent-valid-soft: rgba(95, 174, 139, 0.18);
+  --accent-loss: #d96c6c;
+  --accent-loss-soft: rgba(217, 108, 108, 0.20);
+  --accent-light: #d1a44e;
+  --accent-light-soft: rgba(209, 164, 78, 0.20);
+  --accent-moon: #a1aab4;
+  --sun-dark-bar: #5b718a;
+
+  --svg-paper: #181b20;
+  --svg-paper-twilight: #20252d;
+  --svg-grid: #2c333d;
+  --svg-grid-major: #444e5c;
+  --svg-constellation: #5c6776;
+  --svg-star-default: #eef1f5;
+  --svg-star-halo: #181b20;
+  --svg-label: #eef1f5;
+  --svg-label-muted: #aeb7c2;
+  --svg-moon-band: rgba(161, 170, 180, 0.09);
+  --svg-dark-band: rgba(95, 174, 139, 0.08);
+}
+
+/* Kırmızı Tema: Gece Arazi Gözlemi */
+html[data-theme="red"] {
+  --bg-canvas: #090202;
+  --bg-surface: #140606;
+  --panel-bg: #140606;
+  --bg-surface-alt: #240c0c;
+  --bg-input: #0e0404;
+  --bg-subtle: #1a0808;
+
+  --border-hairline: #4a1717;
+  --border-strong: #732525;
+  --border-axis: #b84242;
+
+  --text-primary: #f27c7c;
+  --text-secondary: #d96262;
+  --text-muted: #b34d4d;
+
+  --accent-astro: #e05252;
+  --accent-astro-soft: rgba(224, 82, 82, 0.16);
+  --accent-horizon: #c94632;
+  --accent-horizon-soft: rgba(201, 70, 50, 0.22);
+  --accent-valid: #e67373;
+  --accent-valid-soft: rgba(230, 115, 115, 0.16);
+  --accent-loss: #a62b2b;
+  --accent-loss-soft: rgba(166, 43, 43, 0.28);
+  --accent-light: #bd4833;
+  --accent-light-soft: rgba(189, 72, 51, 0.20);
+  --accent-moon: #bd5959;
+  --sun-dark-bar: #7a2626;
+
+  --svg-paper: #140606;
+  --svg-paper-twilight: #1d0909;
+  --svg-grid: #331010;
+  --svg-grid-major: #591c1c;
+  --svg-constellation: #662323;
+  --svg-star-default: #f27c7c;
+  --svg-star-halo: #140606;
+  --svg-label: #f27c7c;
+  --svg-label-muted: #c25757;
+  --svg-moon-band: rgba(189, 89, 89, 0.10);
+  --svg-dark-band: rgba(230, 115, 115, 0.06);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keskin teknik range slider */
+input[type="range"].tech-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border-hairline);
+  height: 3px;
+  border-radius: 1px;
+  outline: none;
+}
+
+input[type="range"].tech-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--accent-astro);
+  border: 1px solid var(--panel-bg);
+  cursor: pointer;
+}
+
+input[type="range"].tech-slider::-moz-range-thumb {
+  width: 11px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--accent-astro);
+  border: 1px solid var(--panel-bg);
+  cursor: pointer;
+}
+
+input[type="range"].tech-slider-rust::-webkit-slider-thumb {
+  background: var(--accent-horizon);
+}
+input[type="range"].tech-slider-rust::-moz-range-thumb {
+  background: var(--accent-horizon);
+}
+
+/* Yüksek kontrastlı form elemanları */
+.tech-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  outline: none;
+  transition: border-color 120ms ease;
+}
+.tech-input:focus {
+  border-color: var(--accent-astro);
+  color: var(--text-primary);
+}
+.tech-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+/* Scrollbar sadeleştirme */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+
+/* Yazdırma: Resmi TÜBİTAK 2204-A Rapor Eki */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  html[data-theme="dark"],
+  html[data-theme="red"],
+  html[data-theme="light"] {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.printing-guide header,
+  body.printing-guide main,
+  body.printing-guide footer {
+    display: none !important;
+  }
+
+  body.printing-guide .guide-modal-backdrop {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-guide .guide-modal-sheet {
+    max-width: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
